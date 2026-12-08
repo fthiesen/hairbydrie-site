@@ -303,7 +303,12 @@ html { scroll-behavior: smooth; }
   .brand { display: none; width: 58px; top: var(--pad); left: var(--pad); }
   body:has(.nav.is-open) .brand { display: block; opacity: 1; transform: none; pointer-events: auto; --sym-bg: var(--hbd-black); }
   .site-header.menu-open { inset: 0 0 auto 0; }
-  .hero__title { --cap: 7.6vw; }
+  /* phones: the wordmark is too wide for one line, so it enters as a staircase (HAIR left, BY centre, DRIE right), bigger */
+  :root { --cap-m: 16vw; }
+  .hero__title { --cap: var(--cap-m); flex-direction: column; align-items: stretch; padding: 0 var(--edge); }
+  .hero__word--hair { align-self: flex-start; }
+  .hero__word--by { align-self: center; margin: 0; }
+  .hero__word--drie { align-self: flex-end; }
   .hero__foot .hero__where { display: none; }
   .hero__media { flex-direction: column; }
   :root { --hero-gap: 16px; --hero-pad: 24px; --hero-radius: 20px; }
