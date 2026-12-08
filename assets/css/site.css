@@ -291,7 +291,7 @@ html { scroll-behavior: smooth; }
   .nav .nav__wa::after { display: none; }
   .nav .nav__wa svg { width: 20px; height: 20px; }
   .site-header .nav__cta > * { animation: none !important; clip-path: none !important; }
-  .nav .nav__book { margin-top: 0; font-size: 12px; line-height: 1; padding: 16px 20px 16px 22px; --btn-bg: var(--hbd-white); --btn-fg: var(--hbd-black); }
+  .nav .nav__book { margin-top: 0; font-size: 12px; font-weight: 500; letter-spacing: .18em; line-height: 1; padding: 16px 20px 16px 22px; --btn-bg: var(--hbd-white); --btn-fg: var(--hbd-black); }
   /* Mobile menu entrance: each item rises out of its own mask, one after another */
   .site-header .nav > * { animation: none !important; clip-path: inset(-12px -40px 100% -12px); transform: translateY(40%); transition: clip-path .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: 0s; }
   .site-header .nav.is-open > * { clip-path: inset(-12px -40px -12px -12px); transform: none; transition-delay: calc(.12s + var(--mi, 0) * 60ms); }
@@ -427,7 +427,7 @@ html { scroll-behavior: smooth; }
   .ext__list { margin-bottom: var(--pad); }
   .quote figcaption { margin-top: var(--pad); }
   .quote__face { margin-bottom: var(--pad); }
-  .rv-carousel { margin-top: var(--pad); }
+  .rv-carousel { margin-top: calc(var(--pad) * 2); }   /* quote and carousel are separate blocks: 2x */
   .reviews__cta, .packages__cta { margin-top: var(--pad); }
   .pkg, .pkg + .pkg { padding: var(--pad) 0; }
   .contact h2 { margin: var(--pad) 0; }
