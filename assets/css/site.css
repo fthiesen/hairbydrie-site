@@ -304,7 +304,7 @@ html { scroll-behavior: smooth; }
   body:has(.nav.is-open) .brand { display: block; opacity: 1; transform: none; pointer-events: auto; --sym-bg: var(--hbd-black); }
   .site-header.menu-open { inset: 0 0 auto 0; }
   /* phones: the wordmark is too wide for one line, so it enters as a staircase (HAIR left, BY centre, DRIE right), bigger */
-  :root { --cap-m: 16vw; }
+  :root { --cap-m: 12.5vw; }
   .hero__title { --cap: var(--cap-m); flex-direction: column; align-items: stretch; padding: 0 var(--edge); }
   .hero__word--hair { align-self: flex-start; }
   .hero__word--by { align-self: center; margin: 0; }
