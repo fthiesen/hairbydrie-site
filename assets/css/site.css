@@ -484,6 +484,7 @@ main p, main li, .rv blockquote, .shop-card__txt { line-height: 1.5; }
 .pg-end h2 { font-size: clamp(32px, 4.4vw, 52px); margin: 22px 0 0; }
 .pg-end__inner > p { max-width: 54ch; margin: 24px auto 0; }
 .pg-end .pg-cta { justify-content: center; }
+.pg-end { padding-bottom: calc(clamp(88px, 12vw, 160px) - clamp(56px, 7vw, 96px)); }   /* + footer top padding = the section top padding */
 .pg-end .pg-disclosure { margin-top: 40px; font-size: 12px; opacity: .6; }
 
 /* Amazon shop: three products on white tiles, fanned out */
@@ -535,6 +536,8 @@ main p, main li, .rv blockquote, .shop-card__txt { line-height: 1.5; }
   .pg-notes .hbd-label { margin-bottom: var(--pad); }
   .pg-end h2, .pg-end__inner > p { margin-top: var(--pad); }
   .pg-end .pg-disclosure { margin-top: calc(var(--pad) * 2); }
+  .pg-end { padding-bottom: var(--pad); }   /* + the footer 1x = the section top 2x */
+
   .price-note { margin-top: var(--pad); }
   /* phones: all five weights fit without sideways scrolling */
   .price-table { min-width: 0; }
