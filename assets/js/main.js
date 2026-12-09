@@ -252,8 +252,8 @@
   }
 
   /* ---------- Reviews carousel: slow drift + drag with momentum, loops forever ---------- */
-  const rvBox = document.querySelector('.rv-carousel');
-  if (rvBox) {
+  document.querySelectorAll('.rv-carousel').forEach(rvBox => {
+    const pauseOnHover = !rvBox.hasAttribute('data-no-pause');   // the shop lists keep moving unless held
     const track = rvBox.querySelector('.rv-track');
     const originals = [...track.children];
     originals.forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });  // second copy for the loop
@@ -264,7 +264,7 @@
     const render = () => { track.style.transform = 'translate3d(' + x + 'px,0,0)'; };
     const loop = () => {
       if (!dragging) {
-        const target = hover ? 0 : drift;
+        const target = hover && pauseOnHover ? 0 : drift;
         v += (target - v) * 0.04;                 // ease back to the drift after a throw
         x += v;
       }
@@ -274,14 +274,18 @@
     let running = false;
     const start = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
     new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }).observe(rvBox);
+    let moved = 0;
+    rvBox.addEventListener('dragstart', e => e.preventDefault());   // no native link/image drag
+    rvBox.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);   // a drag is not a click
     rvBox.addEventListener('pointerdown', e => {
-      dragging = true; lastX = e.clientX; lastT = performance.now(); v = 0;
-      rvBox.setPointerCapture(e.pointerId); rvBox.classList.add('is-dragging'); start();
+      dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); v = 0;
+      rvBox.classList.add('is-dragging'); start();
     });
     rvBox.addEventListener('pointermove', e => {
       if (!dragging) return;
+      if (!rvBox.hasPointerCapture(e.pointerId) && moved + Math.abs(e.clientX - lastX) > 3) rvBox.setPointerCapture(e.pointerId);   // capture only once it is a drag, so plain clicks still reach links
       const now = performance.now(), dx = e.clientX - lastX;
-      x += dx; v = dx / Math.max(1, (now - lastT) / 16.7); lastX = e.clientX; lastT = now;
+      x += dx; moved += Math.abs(dx); v = dx / Math.max(1, (now - lastT) / 16.7); lastX = e.clientX; lastT = now;
     });
     const end = () => { dragging = false; rvBox.classList.remove('is-dragging'); };
     rvBox.addEventListener('pointerup', end); rvBox.addEventListener('pointercancel', end);
@@ -294,7 +298,7 @@
     });
     measureLoop(); window.addEventListener('resize', measureLoop);
     if (document.fonts) document.fonts.ready.then(measureLoop);
-  }
+  });
 
   /* ---------- Email: kept out of the HTML (reversed in data-m) so scrapers miss it; built on load ---------- */
   document.querySelectorAll('.js-mail').forEach(a => {
