@@ -403,11 +403,9 @@ html { scroll-behavior: smooth; }
   .ext__img { order: -1; aspect-ratio: 4 / 5; }
   .ext__text h2 { max-width: none; }
 }
-/* Body copy (Inter): tighter line height on phones; serif lines keep theirs */
-@media (max-width: 760px) {
-  main p, main li, .rv blockquote { line-height: 1.5; }
-  .about__role, .pkg__price { line-height: 1.75; }
-}
+/* Body copy (Inter): paragraphs, lists and boxes use 1.5; heroes and highlight lines keep the looser 1.75 */
+main p, main li, .rv blockquote, .shop-card__txt { line-height: 1.5; }
+.about__role, .pkg__price, .pg-hero__text p { line-height: 1.75; }
 /* Phones (rule for every site): section top/bottom = 2x the side margin; vertical gap between elements = the side margin.
    Our approach is the exception on this site: 4x. */
 @media (max-width: 760px) {
@@ -460,7 +458,8 @@ html { scroll-behavior: smooth; }
 .pg-wa svg { width: 18px; height: 18px; }
 .pg-lede { max-width: 46ch; margin: 0; }
 .pg-lede--2 { max-width: none; }
-@media (min-width: 961px) { .pg-lede--2 > span { display: block; white-space: nowrap; } }
+.pg-lede--2 > span:first-child { font-weight: 600; }
+@media (min-width: 961px) { .pg-lede--2 { text-align: right; } .pg-lede--2 > span { display: block; white-space: nowrap; } }
 
 /* Price table */
 .price-table__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -503,7 +502,7 @@ html { scroll-behavior: smooth; }
 .shop-card__body { display: flex; flex-direction: column; gap: 6px; }
 .shop-card__name { font-family: var(--hbd-serif); font-size: 26px; line-height: 1.15; color: var(--hbd-black); }
 .shop-card__n { font-size: var(--hbd-label); font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--hbd-muted); }
-.shop-card__txt { margin-top: 6px; font-size: 15px; line-height: 1.6; }
+.shop-card__txt { margin-top: 6px; font-size: 15px; }
 .shop-card__go { margin-top: auto; font-size: var(--hbd-label); font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--hbd-black); display: inline-flex; align-items: center; gap: 6px; }
 .shop-card__go .pg-arrow { transition: transform .4s var(--ease); }
 .shop-card:hover .shop-card__go .pg-arrow { transform: translate(2px, -2px); }
