@@ -459,6 +459,8 @@ html { scroll-behavior: smooth; }
 .pg-wa { display: inline-flex; align-items: center; gap: 10px; }
 .pg-wa svg { width: 18px; height: 18px; }
 .pg-lede { max-width: 46ch; margin: 0; }
+.pg-lede--2 { max-width: none; }
+@media (min-width: 961px) { .pg-lede--2 > span { display: block; white-space: nowrap; } }
 
 /* Price table */
 .price-table__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -466,9 +468,8 @@ html { scroll-behavior: smooth; }
 .price-table th, .price-table td { padding: 20px 16px; border-bottom: 1px solid var(--hbd-line); }
 .price-table thead th { font-family: var(--hbd-sans); font-size: var(--hbd-label); font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--hbd-muted); border-bottom-color: var(--hbd-black); padding-top: 0; }
 .price-table tbody th { font-family: var(--hbd-serif); font-weight: 400; font-size: 24px; color: var(--hbd-black); text-align: left; }
-.price-table th:first-child { text-align: left; padding-left: 0; }
+.price-table th:first-child { text-align: left; }
 .price-table thead th:not(:first-child) { text-transform: none; letter-spacing: .04em; font-size: 14px; }   /* "75g" in capitals reads as "750" */
-.price-table td:last-child, .price-table th:last-child { padding-right: 0; }
 .price-table td { font-size: 17px; color: var(--hbd-black); }
 .price-table tbody tr { transition: background .3s var(--ease); }
 .price-table tbody tr:hover { background: var(--hbd-grey); }
