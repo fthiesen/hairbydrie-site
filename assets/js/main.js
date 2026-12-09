@@ -1,6 +1,13 @@
 /* Hair by Drie — interactions */
 (() => {
-  if ('scrollRestoration' in history && document.querySelector('.hero')) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
+  if ('scrollRestoration' in history && document.querySelector('.hero')) {
+    history.scrollRestoration = 'manual';
+    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {   // arriving from an inner page menu (index.html#services): land on that section once the layout has settled
+      const go = () => target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      go(); window.addEventListener('load', go); if (document.fonts) document.fonts.ready.then(go);
+    } else window.scrollTo(0, 0);
+  }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const range = (v, a, b) => clamp((v - a) / (b - a));
