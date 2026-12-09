@@ -470,6 +470,7 @@ main p, main li, .rv blockquote, .shop-card__txt { line-height: 1.5; }
 .price-table th:first-child { text-align: left; }
 .price-table thead th:not(:first-child) { text-transform: none; letter-spacing: .04em; font-size: 14px; }   /* "75g" in capitals reads as "750" */
 .price-table td { font-size: 17px; color: var(--hbd-black); }
+.price-table .cur { font-size: .7em; color: var(--hbd-muted); margin-right: .12em; }
 .price-table tbody tr { transition: background .3s var(--ease); }
 .price-table tbody tr:hover { background: var(--hbd-grey); }
 .price-note { margin: 24px 0 0; font-size: 14px; color: var(--hbd-muted); }
