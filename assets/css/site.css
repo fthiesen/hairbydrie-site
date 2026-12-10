@@ -553,14 +553,8 @@ main p, main li, .rv blockquote, .shop-card__txt { line-height: 1.5; }
   .shop-stack { margin: var(--pad) auto 0; width: 100%; }   /* + grid gap = 2x from the buttons */
 }
 
-/* 404: one brown screen, then the footer */
-.nf { min-height: 100svh; display: flex; align-items: center; padding-top: calc(var(--edge) + clamp(96px, 9vw, 140px)); }
-.nf__inner { width: 100%; }
-.nf h1 { color: var(--hbd-white); font-size: clamp(40px, 6vw, 88px); margin: 36px 0 28px; }
-@media (min-width: 761px) { .nf h1 { white-space: nowrap; } }
-.nf p { max-width: 40ch; margin: 0; }
-.page-404 .site-footer { margin-top: 0; }
-@media (max-width: 760px) {
-  .nf { min-height: 80svh; padding-top: calc(var(--edge) - 12px); align-items: flex-start; }
-  .nf h1 { margin: var(--pad) 0; }
-}
+/* 404: the inner-page hero on its own, filling the screen, then the footer */
+.nf { min-height: 100svh; display: flex; align-items: center; }
+.nf .wrap { width: 100%; }
+@media (min-width: 761px) { .nf h1, .nf .pg-hero__text > p { white-space: nowrap; max-width: none; } }
+@media (max-width: 760px) { .nf { min-height: 80svh; align-items: flex-start; padding-bottom: calc(var(--pad) * 2); } }
