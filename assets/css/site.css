@@ -95,7 +95,7 @@ h1, h2, h3 { color: var(--hbd-black); }
 .hero__half { position: relative; flex: 1 1 50%; min-width: 0; overflow: hidden; }
 .hero__half video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.42) saturate(.85) contrast(1.04) brightness(.95); }
 /* Vintage treatment: warm brown vignette darkening the edges, a soft top/bottom shade for the type, and fine film grain. */
-.hero__shade { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease) .6s, clip-path 1.6s cubic-bezier(.7, 0, .2, 1);
+.hero__shade { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease), clip-path 1.15s cubic-bezier(.7, 0, .2, 1);   /* opens with the video */
   background:
     radial-gradient(ellipse 62% 64% at 50% 50%, transparent 30%, rgba(66,42,24,.55) 55%, rgba(42,26,15,.9) 80%, rgba(26,16,9,1) 100%),
     linear-gradient(180deg, rgba(60,40,24,.35) 0%, rgba(60,40,24,0) 30%, rgba(60,40,24,0) 70%, rgba(60,40,24,.4) 100%);
