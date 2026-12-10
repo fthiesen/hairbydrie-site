@@ -556,7 +556,8 @@ main p, main li, .rv blockquote, .shop-card__txt { line-height: 1.5; }
 /* 404: one brown screen, then the footer */
 .nf { min-height: 100svh; display: flex; align-items: center; padding-top: calc(var(--edge) + clamp(96px, 9vw, 140px)); }
 .nf__inner { width: 100%; }
-.nf h1 { color: var(--hbd-white); font-size: clamp(48px, 8vw, 120px); margin: 22px 0 28px; }
+.nf h1 { color: var(--hbd-white); font-size: clamp(40px, 6vw, 88px); margin: 36px 0 28px; }
+@media (min-width: 761px) { .nf h1 { white-space: nowrap; } }
 .nf p { max-width: 40ch; margin: 0; }
 .page-404 .site-footer { margin-top: 0; }
 @media (max-width: 760px) {
