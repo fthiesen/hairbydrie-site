@@ -88,12 +88,12 @@
     if (!hero) return;
     if (reduced) { hero.classList.add('is-ready', 'is-open'); header && header.classList.add('is-in'); spread = corner = 1; heroFrame(); return; }
     setTimeout(() => hero.classList.add('is-ready'), 50);                  // 1. letters roll in
-    setTimeout(() => tween(900, t => { spread = t; }), 1500);              // 2. words spread
+    setTimeout(() => tween(650, t => { spread = t; }), 1000);              // 2. words spread
     setTimeout(() => {                                                     // 3. video grows, words to corners
       hero.classList.add('is-open');
-      tween(1600, t => { corner = t; });
-    }, 2500);
-    setTimeout(() => header && header.classList.add('is-in'), 4100);           // 4. menu drops in, after the address
+      tween(1150, t => { corner = t; });
+    }, 1700);
+    setTimeout(() => header && header.classList.add('is-in'), 2900);           // 4. menu drops in, after the address
     // (the address and scroll cue come in from CSS, 1.2s after .is-open)
   }
 
